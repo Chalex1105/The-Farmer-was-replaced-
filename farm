@@ -1,0 +1,87 @@
+# функция для передвижения по координатам 
+def move_to (mx, my):
+	gx = get_pos_x()
+	gy = get_pos_y()
+	while gx < mx:
+		move(East)
+		gx += 1
+	while gx > mx:
+		move(West)
+		gx -=1
+	while gy < my:
+		move(North)
+		gy +=1 
+	while gy > my:
+		move(South)
+		gy -=1
+# функция для изменения почввы 
+def change_ground_type(type):
+	if get_ground_type() != type:
+		till()
+# функции для фарма 
+def farm_travi():
+	move_to(0,0)
+	for i in range(get_world_size()):
+		for j in range(get_world_size()):
+			change_ground_type(Grounds.Grassland)
+#			if get_water() < 1:
+#				use_item(Items.Water)
+			if can_harvest():
+				harvest()
+			move(North)
+		move(East)
+def farm_kust():
+	move_to(0,0)
+	for i in range(get_world_size()):
+		for j in range(get_world_size()):
+			change_ground_type(Grounds.Grassland)
+#			if get_water() < 1:
+#				use_item(Items.Water)
+			if can_harvest():
+				harvest()
+			plant(Entities.Bush)
+			move(North)
+		move(East)
+		
+def farm_carrot():
+	move_to(0,0)
+	for i in range(get_world_size()):
+		for j in range(get_world_size()):
+#			if get_water() < 1:
+#				use_item(Items.Water)
+			change_ground_type(Grounds.Soil)
+			if can_harvest():
+				harvest()
+			plant(Entities.Carrot) 	
+			move(North)
+		move(East)
+
+def farm_derevo():
+	move_to(0,0)
+	for x in range(get_world_size()):
+		for y in range(get_world_size()):	
+			change_ground_type(Grounds.Grassland)
+			if can_harvest():
+				harvest()
+			if (x + y) % 2 == 0:
+				if get_water() < 1:
+					use_item(Items.Water)
+				plant(Entities.Tree)
+				
+			move(North)
+		move(East)
+# основной код программы 
+norma = 5000
+double_norma = norma * 2
+while True:
+	
+	if num_items(Items.Hay) <= norma:
+		while num_items(Items.Hay) <= double_norma:
+			farm_travi()	
+	if num_items(Items.Wood)<=norma:
+		while num_items(Items.Wood)<=double_norma:
+			farm_derevo()
+	if num_items(Items.Carrot)<=norma:
+		while num_items(Items.Carrot) <= double_norma and num_items(Items.Wood) > 500:
+			farm_carrot() 
+
